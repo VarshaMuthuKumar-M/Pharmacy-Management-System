@@ -1,0 +1,54 @@
+medicines = {}
+
+def add_medicine():
+    name = input("Enter medicine name: ")
+    qty = int(input("Enter quantity: "))
+    price = float(input("Enter price per unit: "))
+    if name in medicines:
+        medicines[name]["quantity"] += qty
+        medicines[name]["price"] = price
+    else:
+        medicines[name] = {"quantity": qty, "price": price}
+    print(f"{name} added/updated successfully!")
+
+def view_medicines():
+    if medicines:
+        print("\nAvailable Medicines:")
+        for name, info in medicines.items():
+            print(f"{name} - Quantity: {info['quantity']}, Price: {info['price']}")
+    else:
+        print("No medicines available.")
+
+def sell_medicine():
+    name = input("Enter medicine name to sell: ")
+    if name in medicines:
+        qty = int(input("Enter quantity to sell: "))
+        if qty <= medicines[name]["quantity"]:
+            medicines[name]["quantity"] -= qty
+            total = qty * medicines[name]["price"]
+            print(f"Medicine sold. Total price: {total}")
+        else:
+            print("Insufficient stock!")
+    else:
+        print("Medicine not found!")
+
+while True:
+    print("\n--- Pharmacy Management Menu ---")
+    print("1. Add Medicine")
+    print("2. View Medicines")
+    print("3. Sell Medicine")
+    print("4. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        add_medicine()
+    elif choice == 2:
+        view_medicines()
+    elif choice == 3:
+        sell_medicine()
+    elif choice == 4:
+        print("Thank you for using the Pharmacy Management System!")
+        break
+    else:
+        print("Invalid choice, please try again.")
